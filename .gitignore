@@ -1,0 +1,24 @@
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Vue.js
+node_modules/
+dist/
+
+# Пароли и ключи API
+.env
+.env.*
+!.env.example
+
+# Настройки среды разработки
+.vscode/
+
+# Временные файлы
+*.log
+~$*
+.DS_Store
+Thumbs.db
