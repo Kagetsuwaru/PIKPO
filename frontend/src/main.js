@@ -1,6 +1,6 @@
-
 import './assets/main.css'
 import './assets/auth.css'
+import './assets/products.css'
 
 import { createApp } from 'vue'
 import App from './App.vue'

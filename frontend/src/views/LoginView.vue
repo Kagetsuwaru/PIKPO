@@ -1,11 +1,22 @@
 
+
+<script setup>
+import { useRouter } from 'vue-router'
+
+const router = useRouter()
+
+function login() {
+  router.push('/products')
+}
+</script>
+
 <template>
   <div class="login-page">
     <div class="login-card">
       <h1>Ценовой детектор</h1>
       <h2>Вход в систему</h2>
 
-      <form @submit.prevent>
+      <form @submit.prevent="login">
         <label>Электронная почта</label>
         <input type="email" placeholder="Введите email" required>
 
