@@ -3,11 +3,16 @@
 import { ref, computed } from 'vue'
 import ProductCard from '../components/ProductCard.vue'
 import { products } from '../stores/products'
+import { notifications } from '../stores/notifications'
 
 const search = ref('')
 const showAddForm = ref(false)
 const newName = ref('')
 const newPrice = ref('')
+
+const unreadCount = computed(() => {
+  return notifications.value.filter(item => !item.read).length
+})
 
 const filteredProducts = computed(() => {
   return products.value.filter(product =>
@@ -23,7 +28,8 @@ function addProduct() {
       price: Number(newPrice.value),
       breakEvenPrice: null,
       margin: null,
-      competitors: 0
+      competitors: 0,
+      changeThreshold: null
     })
 
     newName.value = ''
@@ -40,7 +46,13 @@ function addProduct() {
       <h1>Ценовой детектор</h1>
 
       <nav>
-        <button>Уведомления</button>
+        <button @click="$router.push('/notifications')">
+          Уведомления
+          <span v-if="unreadCount > 0">
+            ({{ unreadCount }})
+          </span>
+        </button>
+
         <RouterLink to="/">Выйти</RouterLink>
       </nav>
     </header>
@@ -81,9 +93,15 @@ function addProduct() {
 
         <form @submit.prevent="addProduct">
           <label>Название товара</label>
-          <input v-model="newName" type="text" required>
+
+          <input
+            v-model="newName"
+            type="text"
+            required
+          >
 
           <label>Цена продажи, ₽</label>
+
           <input
             v-model="newPrice"
             type="number"
@@ -93,11 +111,16 @@ function addProduct() {
           >
 
           <div class="modal-buttons">
-            <button type="button" @click="showAddForm = false">
+            <button
+              type="button"
+              @click="showAddForm = false"
+            >
               Отмена
             </button>
 
-            <button type="submit">Добавить</button>
+            <button type="submit">
+              Добавить
+            </button>
           </div>
         </form>
       </div>

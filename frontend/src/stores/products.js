@@ -8,7 +8,8 @@ export const products = ref([
     price: 600,
     breakEvenPrice: 433.34,
     margin: 25,
-    competitors: 3
+    competitors: 3,
+    changeThreshold: null
   },
   {
     id: 2,
@@ -16,7 +17,8 @@ export const products = ref([
     price: 350,
     breakEvenPrice: 280,
     margin: 18,
-    competitors: 4
+    competitors: 4,
+    changeThreshold: null
   },
   {
     id: 3,
@@ -24,6 +26,7 @@ export const products = ref([
     price: 250,
     breakEvenPrice: 270,
     margin: -7.2,
-    competitors: 2
+    competitors: 2,
+    changeThreshold: null
   }
 ])

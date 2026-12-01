@@ -1,6 +1,15 @@
 
 <script setup>
-defineProps(['product'])
+import { computed } from 'vue'
+import { competitors } from '../stores/competitors'
+
+const props = defineProps(['product'])
+
+const competitorCount = computed(() => {
+  return competitors.value.filter(
+    item => item.productId === props.product.id
+  ).length
+})
 </script>
 
 <template>
@@ -24,7 +33,7 @@ defineProps(['product'])
         ? '—' : product.margin + '%' }}
     </p>
 
-    <p>Конкурентов: {{ product.competitors }} из 10</p>
+    <p>Конкурентов: {{ competitorCount }} из 10</p>
 
     <p v-if="product.breakEvenPrice === null">
       Недостаточно данных для расчёта
@@ -37,7 +46,7 @@ defineProps(['product'])
     </p>
 
     <button @click="$router.push('/products/' + product.id)">
-  Открыть карточку
-</button>
+      Открыть карточку
+    </button>
   </article>
 </template>
