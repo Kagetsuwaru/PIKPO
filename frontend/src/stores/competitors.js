@@ -1,7 +1,7 @@
 
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 
-export const competitors = ref([
+const defaultCompetitors = [
   {
     id: 1,
     productId: 1,
@@ -29,4 +29,27 @@ export const competitors = ref([
     priceType: 'Обычная цена',
     available: true
   }
-])
+]
+
+function loadCompetitors() {
+  try {
+    const saved = localStorage.getItem('price-detector-competitors')
+
+    return saved ? JSON.parse(saved) : defaultCompetitors
+  } catch {
+    return defaultCompetitors
+  }
+}
+
+export const competitors = ref(loadCompetitors())
+
+watch(
+  competitors,
+  value => {
+    localStorage.setItem(
+      'price-detector-competitors',
+      JSON.stringify(value)
+    )
+  },
+  { deep: true }
+)

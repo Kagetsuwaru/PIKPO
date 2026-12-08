@@ -351,3 +351,15 @@
 .products-page .delete-button:hover {
   background: #fecaca;
 }
+
+.modal { max-height: 90vh; overflow-y: auto; }
+.product-card, .product-item, .tab-content { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .products-page header, .products-page main { padding: 16px; }
+  .products-page nav { flex-wrap: wrap; gap: 12px; }
+  .products-list { grid-template-columns: minmax(0, 1fr); }
+  .toolbar input { min-width: 0; width: 100%; flex-basis: 100%; }
+  .tab-content { padding: 16px; }
+  .modal-buttons { flex-wrap: wrap; }
+  .price-statistics { grid-template-columns: minmax(0, 1fr); }
+}

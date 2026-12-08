@@ -7,6 +7,7 @@ import { competitors } from '../stores/competitors'
 import { priceHistory } from '../stores/priceHistory'
 import { notifications } from '../stores/notifications'
 import AddCompetitorForm from '../components/AddCompetitorForm.vue'
+import ExpensesPanel from '../components/ExpensesPanel.vue'
 
 const route = useRoute()
 const activeTab = ref('competitors')
@@ -72,7 +73,8 @@ function savePriceHistory(item) {
   priceHistory.value.push({
     id: crypto.randomUUID(),
     competitorId: item.id,
-    price: item.price,
+    price: item.available ? item.price : null,
+    available: item.available,
     date: new Date().toISOString()
   })
 }
@@ -187,6 +189,7 @@ function refreshCompetitor(item, success = true) {
   // Имитация ошибки внешнего API
   if (!success) {
     item.available = false
+    savePriceHistory(item)
 
     competitorError.value =
       'Не удалось получить цену товара «' + item.name +
@@ -274,6 +277,8 @@ function saveSettings() {
       <div class="tab-content">
         <section v-if="activeTab === 'competitors'">
           <h3>Предложения конкурентов</h3>
+          <p class="settings-description">Демонстрационный режим: цены не запрашиваются у Ozon.</p>
+          <p v-if="averagePrice !== null && product.price < averagePrice" class="form-error">Цена вашего товара ниже средней цены выбранных конкурентов.</p>
 
           <div class="price-statistics">
             <div class="statistic-card">
@@ -377,7 +382,7 @@ function saveSettings() {
                         class="test-error-button"
                         @click="refreshCompetitor(item, false)"
                       >
-                        Тест ошибки
+                        Имитировать отказ
                       </button>
 
                       <button
@@ -398,9 +403,11 @@ function saveSettings() {
           </p>
         </section>
 
-        <section v-else-if="activeTab === 'expenses'">
-          <h3>Затраты и экономические расчёты</h3>
-        </section>
+        <ExpensesPanel
+          v-else-if="activeTab === 'expenses'"
+          :key="product.id"
+          :product="product"
+        />
 
         <section v-else-if="activeTab === 'settings'">
           <h3>Настройки уведомлений</h3>

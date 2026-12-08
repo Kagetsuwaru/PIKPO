@@ -120,7 +120,7 @@ onUnmounted(() => {
               <tr v-for="item in history" :key="item.id">
                 <td>{{ formatDate(item.date) }}</td>
                 <td class="price-cell">
-                  {{ item.price }} ₽
+                  {{ item.available === false ? 'Недоступно' : item.price + ' ₽' }}
                 </td>
               </tr>
             </tbody>

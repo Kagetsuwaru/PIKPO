@@ -15,6 +15,7 @@ function login() {
     <div class="login-card">
       <h1>Ценовой детектор</h1>
       <h2>Вход в систему</h2>
+      <p>Демонстрационный вход без проверки учётной записи.</p>
 
       <form @submit.prevent="login">
         <label>Электронная почта</label>

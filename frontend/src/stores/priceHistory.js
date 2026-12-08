@@ -1,7 +1,7 @@
 
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 
-export const priceHistory = ref([
+const defaultPriceHistory = [
   {
     id: 1,
     competitorId: 1,
@@ -20,4 +20,27 @@ export const priceHistory = ref([
     price: 500,
     date: new Date().toISOString()
   }
-])
+]
+
+function loadPriceHistory() {
+  try {
+    const saved = localStorage.getItem('price-detector-history')
+
+    return saved ? JSON.parse(saved) : defaultPriceHistory
+  } catch {
+    return defaultPriceHistory
+  }
+}
+
+export const priceHistory = ref(loadPriceHistory())
+
+watch(
+  priceHistory,
+  value => {
+    localStorage.setItem(
+      'price-detector-history',
+      JSON.stringify(value)
+    )
+  },
+  { deep: true }
+)

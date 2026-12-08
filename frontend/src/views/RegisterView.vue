@@ -4,8 +4,9 @@
     <div class="login-card">
       <h1>Ценовой детектор</h1>
       <h2>Регистрация</h2>
+      <p>Демонстрационный режим: учётная запись не создаётся.</p>
 
-      <form @submit.prevent>
+      <form @submit.prevent="$router.push('/products')">
         <label>Электронная почта</label>
         <input type="email" placeholder="Введите email" required>
 
